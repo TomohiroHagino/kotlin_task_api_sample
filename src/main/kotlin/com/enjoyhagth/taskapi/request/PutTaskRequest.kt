@@ -14,9 +14,9 @@ data class PutTaskRequest(
 ) {
     fun toModel(current: Task): Task = Task(
         id = current.id,
-        title = this.title,
-        description = this.description,
-        status = this.status,
+        title = title,
+        description = description,
+        status = status,
         createdAt = current.createdAt,
         createdBy = current.createdBy,
     )

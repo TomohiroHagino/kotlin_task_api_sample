@@ -10,8 +10,8 @@ data class PostTaskRequest(
     val description: String? = null,
 ) {
     fun toModel(): Task = Task(
-        title = this.title,
-        description = this.description,
+        title = title,
+        description = description,
         status = TaskStatus.PENDING,
     )
 }
