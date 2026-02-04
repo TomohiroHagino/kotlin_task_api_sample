@@ -1,15 +1,19 @@
 package com.enjoyhagth.taskapi.entity
 
-import com.enjoyhagth.taskapi.common.jpa.AuditPopulator
 import com.enjoyhagth.taskapi.enums.TaskStatus
 import com.enjoyhagth.taskapi.model.Task
 import jakarta.persistence.*
+import org.springframework.data.annotation.CreatedBy
+import org.springframework.data.annotation.CreatedDate
+import org.springframework.data.annotation.LastModifiedBy
+import org.springframework.data.annotation.LastModifiedDate
+import org.springframework.data.jpa.domain.support.AuditingEntityListener
 import java.time.LocalDateTime
 
 @Entity
 @Table(name = "tasks")
-@EntityListeners(AuditPopulator::class)
-data class TaskEntity(
+@EntityListeners(AuditingEntityListener::class)
+class TaskEntity(
     @Id
     val id: String = "",
 
@@ -22,24 +26,28 @@ data class TaskEntity(
     @Column(nullable = false)
     val status: TaskStatus = TaskStatus.PENDING,
 
+    @CreatedDate
     var createdAt: LocalDateTime? = null,
+    @CreatedBy
     var createdBy: String? = null,
+    @LastModifiedDate
     var updatedAt: LocalDateTime? = null,
+    @LastModifiedBy
     var updatedBy: String? = null,
 ) {
     fun toModel(): Task = Task(
-        id = this.id,
-        title = this.title,
-        description = this.description,
-        status = this.status,
-        createdAt = this.createdAt,
-        createdBy = this.createdBy,
-        updatedAt = this.updatedAt,
-        updatedBy = this.updatedBy,
+        id = id,
+        title = title,
+        description = description,
+        status = status,
+        createdAt = createdAt,
+        createdBy = createdBy,
+        updatedAt = updatedAt,
+        updatedBy = updatedBy,
     )
 
     companion object {
-        fun of(model: Task): TaskEntity = TaskEntity(
+        fun of(model: Task) = TaskEntity(
             id = model.id,
             title = model.title,
             description = model.description,
