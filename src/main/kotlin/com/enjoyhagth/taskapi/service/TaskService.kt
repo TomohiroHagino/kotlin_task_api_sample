@@ -5,6 +5,7 @@ import com.enjoyhagth.taskapi.entity.TaskEntity
 import com.enjoyhagth.taskapi.model.Task
 import com.enjoyhagth.taskapi.repository.TaskRepository
 import jakarta.transaction.Transactional
+import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 
 @Service
@@ -18,7 +19,7 @@ class TaskService(
     }
 
     fun readById(id: String): Task? {
-        return repository.findById(id).orElse(null)?.toModel()
+        return repository.findByIdOrNull(id)?.toModel()
     }
 
     fun save(model: Task): Task {
