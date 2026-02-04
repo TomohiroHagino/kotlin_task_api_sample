@@ -9,10 +9,12 @@ data class TaskResponse(
     val description: String?,
     val status: TaskStatus,
 ) {
-    constructor(model: Task) : this(
-        id = model.id,
-        title = model.title,
-        description = model.description,
-        status = model.status,
-    )
+    companion object {
+        fun from(model: Task) = TaskResponse(
+            id = model.id,
+            title = model.title,
+            description = model.description,
+            status = model.status,
+        )
+    }
 }

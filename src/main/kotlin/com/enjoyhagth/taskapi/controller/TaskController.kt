@@ -16,30 +16,30 @@ class TaskController(
 
     @GetMapping
     fun read(): List<TaskResponse> {
-        return service.readAll().map { TaskResponse(it) }
+        return service.readAll().map { TaskResponse.from(it) }
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     fun readById(@PathVariable id: String): TaskResponse {
         val task = service.readById(id) ?: throw DataNotFoundException()
-        return TaskResponse(task)
+        return TaskResponse.from(task)
     }
 
     @PostMapping
     fun create(@Valid @RequestBody req: PostTaskRequest): TaskResponse {
-        return TaskResponse(service.save(req.toModel()))
+        return TaskResponse.from(service.save(req.toModel()))
     }
 
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     fun update(
         @PathVariable id: String,
         @Valid @RequestBody req: PutTaskRequest,
     ): TaskResponse {
         val current = service.readById(id) ?: throw DataNotFoundException()
-        return TaskResponse(service.save(req.toModel(current)))
+        return TaskResponse.from(service.save(req.toModel(current)))
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     fun delete(@PathVariable id: String) {
         service.deleteById(id)
     }
